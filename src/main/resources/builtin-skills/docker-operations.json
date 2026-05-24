@@ -1,0 +1,47 @@
+{
+    "id": "docker-operations",
+    "name": "Docker Operations",
+    "description": "Manage Docker containers, images, and compose",
+    "category": "CODE_GENERATION",
+    "complexity": "Complex",
+    "tags": ["docker", "container", "devops", "external"],
+    "template": "Execute Docker {{operation}}.\n\n{{#if image}}Image: {{image}}{{/if}}\n{{#if container}}Container: {{container}}{{/if}}\n{{#if ports}}Ports: {{ports}}{{/if}}",
+    "parameters": [
+        {
+            "name": "operation",
+            "displayName": "Docker Operation",
+            "type": "ENUM",
+            "options": ["ps", "images", "build", "run", "stop", "rm", "compose up", "compose down"],
+            "defaultValue": "ps",
+            "required": true,
+            "description": "Which Docker operation to perform"
+        },
+        {
+            "name": "image",
+            "displayName": "Image Name",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Docker image name (for build/run)"
+        },
+        {
+            "name": "container",
+            "displayName": "Container Name/ID",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Container name or ID (for stop/rm)"
+        },
+        {
+            "name": "ports",
+            "displayName": "Port Mapping",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Port mapping like '8080:80' (for run)"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

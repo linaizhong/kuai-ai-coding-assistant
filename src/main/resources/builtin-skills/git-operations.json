@@ -1,0 +1,39 @@
+{
+    "id": "git-operations",
+    "name": "Git Operations",
+    "description": "Perform Git operations like commit, push, pull, and status",
+    "category": "CODE_GENERATION",
+    "complexity": "Medium",
+    "tags": ["git", "version-control", "vcs", "external"],
+    "template": "Execute Git {{operation}} on the current repository.\n\n{{#if message}}Commit message: {{message}}{{/if}}\n{{#if files}}Files: {{files}}{{/if}}",
+    "parameters": [
+        {
+            "name": "operation",
+            "displayName": "Operation",
+            "type": "ENUM",
+            "options": ["status", "commit", "push", "pull", "log", "branch", "diff"],
+            "defaultValue": "status",
+            "required": true,
+            "description": "Which Git operation to perform"
+        },
+        {
+            "name": "message",
+            "displayName": "Commit Message",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Commit message (required for commit operation)"
+        },
+        {
+            "name": "files",
+            "displayName": "Files",
+            "type": "STRING",
+            "defaultValue": ".",
+            "required": false,
+            "description": "Files to commit (for commit operation)"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

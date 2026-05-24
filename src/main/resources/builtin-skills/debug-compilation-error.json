@@ -1,0 +1,73 @@
+{
+    "id": "debug-compilation-error",
+    "name": "Fix Compilation Error",
+    "description": "Automatically detect, analyze, and fix compilation errors with AI-powered suggestions",
+    "category": "DEBUGGING",
+    "complexity": "Medium",
+    "tags": ["debug", "compilation", "error", "fix", "syntax", "compiler"],
+    "template": "Analyze and fix this compilation error:\n\n## Error Information\nType: Compilation Error\nMessage: {{errorMessage}}\nLocation: {{fileName}}:{{lineNumber}}\n\n## Problematic Code\n```{{language}}\n{{problemCode}}\n```\n\n{{#if surroundingCode}}## Surrounding Context\n```{{language}}\n{{surroundingCode}}\n```\n{{/if}}\n\n{{#if stackTrace}}## Additional Details\n{{stackTrace}}\n{{/if}}\n\nProject: {{projectType}}, Java {{javaVersion}}\n\n---\n\nProvide a complete fix following this format:\n\n## ROOT CAUSE\n[Explain what's causing this error in 2-3 sentences]\n\n## FIXED CODE\n```{{language}}\n[Provide COMPLETE fixed code - ready to copy-paste]\n[Include all necessary imports and context]\n```\n\n## EXPLANATION\n[Explain how this fix resolves the issue]\n\n## PREVENTION\n- [How to avoid this in future]\n- [Best practice related to this]\n- [Code review point to watch for]\n\n## CONFIDENCE\n[Rate confidence: ⭐ to ⭐⭐⭐⭐⭐]\n[Brief reasoning for rating]",
+    
+    "parameters": [
+        {
+            "name": "autoDetect",
+            "displayName": "Auto-detect Error",
+            "type": "BOOLEAN",
+            "description": "Automatically detect the most recent compilation error",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "errorMessage",
+            "displayName": "Error Message (if manual)",
+            "type": "TEXT",
+            "description": "The compilation error message",
+            "defaultValue": "",
+            "required": false
+        },
+        {
+            "name": "applyFix",
+            "displayName": "Auto-apply Fix",
+            "type": "BOOLEAN",
+            "description": "Automatically apply the fix after confirmation",
+            "defaultValue": "false",
+            "required": false
+        },
+        {
+            "name": "showDiff",
+            "displayName": "Show Diff View",
+            "type": "BOOLEAN",
+            "description": "Display before/after comparison",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "verifyFix",
+            "displayName": "Verify After Apply",
+            "type": "BOOLEAN",
+            "description": "Recompile to verify the fix works",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "maxAttempts",
+            "displayName": "Max Fix Attempts",
+            "type": "NUMBER",
+            "description": "Maximum number of fix attempts",
+            "defaultValue": "3",
+            "required": false
+        }
+    ],
+    
+    "contextRequirements": {
+        "requiresSelection": false,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "requiresCompilationError": true
+    },
+    
+    "outputHandling": {
+        "type": "dialog",
+        "dialogType": "DebugDialog",
+        "insertAtCursor": false,
+        "replaceFile": true
+    }
+}

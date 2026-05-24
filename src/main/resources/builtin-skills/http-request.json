@@ -1,0 +1,47 @@
+{
+    "id": "http-request",
+    "name": "HTTP Request",
+    "description": "Make HTTP requests using curl to test APIs",
+    "category": "CODE_ANALYSIS",
+    "complexity": "Quick",
+    "tags": ["http", "api", "curl", "rest", "external"],
+    "template": "Make a {{method}} request to {{url}}.\n\n{{#if data}}Request Data: {{data}}{{/if}}\n{{#if headers}}Headers: {{headers}}{{/if}}",
+    "parameters": [
+        {
+            "name": "method",
+            "displayName": "HTTP Method",
+            "type": "ENUM",
+            "options": ["GET", "POST", "PUT", "DELETE", "PATCH", "HEAD"],
+            "defaultValue": "GET",
+            "required": true,
+            "description": "HTTP method to use"
+        },
+        {
+            "name": "url",
+            "displayName": "URL",
+            "type": "STRING",
+            "defaultValue": "https://api.example.com",
+            "required": true,
+            "description": "The URL to request"
+        },
+        {
+            "name": "data",
+            "displayName": "Request Data",
+            "type": "TEXT",
+            "defaultValue": "",
+            "required": false,
+            "description": "Data to send (for POST/PUT)"
+        },
+        {
+            "name": "headers",
+            "displayName": "Headers",
+            "type": "TEXT",
+            "defaultValue": "",
+            "required": false,
+            "description": "Headers in format 'Key: Value' (one per line)"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

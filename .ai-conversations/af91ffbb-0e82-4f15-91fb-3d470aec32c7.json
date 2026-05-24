@@ -1,0 +1,57 @@
+{
+  "id": "af91ffbb-0e82-4f15-91fb-3d470aec32c7",
+  "title": "conversations-001",
+  "createdAt": 1771361043648,
+  "updatedAt": 1771800878462,
+  "messages": [
+    {
+      "role": "user",
+      "content": "Hello, my name is Alan. How are you?",
+      "timestamp": 1771361078903,
+      "metadata": {}
+    },
+    {
+      "role": "assistant",
+      "content": "I\u0027m just a large language model and don\u0027t have feelings like humans do, but I\u0027m here to help! How can I assist you today?",
+      "timestamp": 1771361087875,
+      "metadata": {}
+    },
+    {
+      "role": "user",
+      "content": "Can you repeat my name?",
+      "timestamp": 1771361120757,
+      "metadata": {}
+    },
+    {
+      "role": "assistant",
+      "content": "Hello, your name is Alan. How are you?",
+      "timestamp": 1771361121461,
+      "metadata": {}
+    },
+    {
+      "role": "user",
+      "content": "Hello\nHow are you?",
+      "timestamp": 1771800851473,
+      "metadata": {}
+    },
+    {
+      "role": "assistant",
+      "content": "I\u0027m doing well, thank you! How about yourself?",
+      "timestamp": 1771800860384,
+      "metadata": {}
+    },
+    {
+      "role": "user",
+      "content": "I am doing good, thank you.",
+      "timestamp": 1771800877619,
+      "metadata": {}
+    },
+    {
+      "role": "assistant",
+      "content": "You\u0027re welcome! How can I assist you further today?",
+      "timestamp": 1771800878462,
+      "metadata": {}
+    }
+  ],
+  "metadata": {}
+}

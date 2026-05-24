@@ -1,0 +1,53 @@
+{
+    "id": "find-bugs",
+    "name": "Find Bugs",
+    "description": "Analyzes code for potential bugs, security vulnerabilities, and performance issues",
+    "category": "CODE_ANALYSIS",
+    "complexity": "Medium",
+    "tags": ["debugging", "static-analysis", "quality", "security", "performance"],
+    "template": "Analyze the following code for bugs and issues:\n\n```{{language}}\n{{code}}```\n\nAnalysis Level: {{analysisLevel}}\nFocus Areas:\n{{#if includeSecurity}}- Security vulnerabilities\n{{/if}}{{#if includePerformance}}- Performance issues\n{{/if}}{{#if includeBestPractices}}- Best practices violations\n{{/if}}\n\nFor each issue found, provide:\n1. Issue title (brief description)\n2. Severity (Critical/High/Medium/Low)\n3. Exact location (line number or code snippet)\n4. Detailed description of the problem\n5. Suggestion for fixing it\n6. Code example of the fix (if applicable)\n\nFormat each issue as:\n---\nTITLE: [issue title]\nSEVERITY: [severity]\nLOCATION: [location]\nDESCRIPTION: [description]\nSUGGESTION: [suggestion]\n---",
+    "parameters": [
+        {
+            "name": "analysisLevel",
+            "displayName": "Analysis Depth",
+            "type": "ENUM",
+            "description": "How thorough should the analysis be",
+            "options": ["Quick Scan", "Standard", "Deep Analysis"],
+            "defaultValue": "Standard",
+            "required": true
+        },
+        {
+            "name": "includeSecurity",
+            "displayName": "Security Analysis",
+            "type": "BOOLEAN",
+            "description": "Check for security vulnerabilities",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "includePerformance",
+            "displayName": "Performance Analysis",
+            "type": "BOOLEAN",
+            "description": "Check for performance issues",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "includeBestPractices",
+            "displayName": "Best Practices",
+            "type": "BOOLEAN",
+            "description": "Check for coding best practices violations",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "python", "javascript", "typescript", "go", "rust", "cpp", "csharp"],
+        "minSelectionLength": 10
+    },
+    "outputHandling": {
+        "type": "text",
+        "insertAtCursor": false
+    }
+}

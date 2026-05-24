@@ -1,0 +1,68 @@
+{
+    "id": "add-logging",
+    "name": "Add Logging",
+    "description": "Adds comprehensive logging to methods and classes for better debugging and monitoring",
+    "category": "DEBUGGING",
+    "complexity": "Quick",
+    "tags": ["logging", "debugging", "monitoring", "troubleshooting"],
+    "template": "Add {{loggingFramework}} logging to the following code:\n\n```{{language}}\n{{code}}```\n\nLog Level: {{logLevel}}\n\nRequirements:\n{{#if includeMethodEntry}}- Add entry/exit logging for each method\n{{/if}}{{#if logParameters}}- Log method parameters at entry\n- Log return values before exit\n{{/if}}{{#if logExceptions}}- Log exceptions with full stack traces\n{{/if}}\n\nInclude the necessary imports and logger initialization.\nFor {{loggingFramework}}, use the appropriate logger creation pattern.\n\nReturn the complete enhanced code with logging added.",
+    "parameters": [
+        {
+            "name": "loggingFramework",
+            "displayName": "Logging Framework",
+            "type": "ENUM",
+            "description": "Which logging framework to use",
+            "options": [
+                "SLF4J + Logback",
+                "Log4j2",
+                "Java Util Logging",
+                "Apache Commons Logging",
+                "System.out (simple)"
+            ],
+            "defaultValue": "SLF4J + Logback",
+            "required": true
+        },
+        {
+            "name": "logLevel",
+            "displayName": "Default Log Level",
+            "type": "ENUM",
+            "description": "Default log level to use",
+            "options": ["TRACE", "DEBUG", "INFO", "WARN", "ERROR"],
+            "defaultValue": "DEBUG",
+            "required": true
+        },
+        {
+            "name": "includeMethodEntry",
+            "displayName": "Log Method Entry/Exit",
+            "type": "BOOLEAN",
+            "description": "Log when methods are entered and exited",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "logParameters",
+            "displayName": "Log Parameters",
+            "type": "BOOLEAN",
+            "description": "Log method parameters and return values",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "logExceptions",
+            "displayName": "Log Exceptions",
+            "type": "BOOLEAN",
+            "description": "Log full exception stack traces",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "minSelectionLength": 10
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true
+    }
+}

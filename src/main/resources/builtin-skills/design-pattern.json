@@ -1,0 +1,70 @@
+{
+    "id": "design-pattern",
+    "name": "Apply Design Pattern",
+    "description": "Suggests and applies appropriate design patterns to improve code structure and maintainability",
+    "category": "REFACTORING",
+    "complexity": "Complex",
+    "tags": ["design-patterns", "architecture", "structure", "gang-of-four"],
+    "template": "{{#eq patternType \"Auto-detect (suggest best pattern)\"}}Analyze this code and suggest the most appropriate design pattern:{{else}}Apply the {{patternType}} pattern to this code:{{/eq}}\n\n```{{language}}\n{{code}}```\n\n{{#if problem}}Problem to solve: {{problem}}\n\n{{/if}}{{#if showClassDiagram}}Include an ASCII class diagram showing the pattern structure.\n{{/if}}\n\nProvide:\n1. Name of the pattern (if auto-detecting)\n2. Explanation of why this pattern fits\n3. The refactored code with the pattern applied\n4. Benefits and trade-offs of using this pattern",
+    "parameters": [
+        {
+            "name": "patternType",
+            "displayName": "Design Pattern",
+            "type": "ENUM",
+            "description": "Which design pattern to apply",
+            "options": [
+                "Auto-detect (suggest best pattern)",
+                "Singleton",
+                "Factory Method",
+                "Abstract Factory",
+                "Builder",
+                "Prototype",
+                "Adapter",
+                "Bridge",
+                "Composite",
+                "Decorator",
+                "Facade",
+                "Flyweight",
+                "Proxy",
+                "Chain of Responsibility",
+                "Command",
+                "Interpreter",
+                "Iterator",
+                "Mediator",
+                "Memento",
+                "Observer",
+                "State",
+                "Strategy",
+                "Template Method",
+                "Visitor"
+            ],
+            "defaultValue": "Auto-detect (suggest best pattern)",
+            "required": true
+        },
+        {
+            "name": "problem",
+            "displayName": "Problem Description",
+            "type": "TEXT",
+            "description": "Describe the design problem you're trying to solve",
+            "defaultValue": "",
+            "required": false
+        },
+        {
+            "name": "showClassDiagram",
+            "displayName": "Show Class Diagram",
+            "type": "BOOLEAN",
+            "description": "Include ASCII class diagram",
+            "defaultValue": "false",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala", "cpp", "csharp"],
+        "minSelectionLength": 30
+    },
+    "outputHandling": {
+        "type": "multiple",
+        "insertAtCursor": true
+    }
+}

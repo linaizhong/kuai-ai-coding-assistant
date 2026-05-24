@@ -1,0 +1,90 @@
+{
+    "id": "debug-performance",
+    "name": "Debug Performance Issues",
+    "description": "Identify and fix performance bottlenecks, memory leaks, and slow code",
+    "category": "DEBUGGING",
+    "complexity": "Advanced",
+    "tags": ["debug", "performance", "optimization", "slow", "memory", "profiling"],
+    "template": "Analyze performance issues in this code:\n\n## Code to Analyze\n```{{language}}\n{{code}}\n```\n\n{{#if metrics}}## Performance Metrics\n{{metrics}}\n{{/if}}\n\n{{#if profilerData}}## Profiler Data\n{{profilerData}}\n{{/if}}\n\nAnalysis Focus:\n{{#if checkMemory}}- Memory usage and leaks\n{{/if}}{{#if checkCPU}}- CPU intensive operations\n{{/if}}{{#if checkIO}}- I/O operations\n{{/if}}{{#if checkAlgorithm}}- Algorithm complexity\n{{/if}}\n\n---\n\nProvide performance analysis:\n\n## IDENTIFIED ISSUES\n[List each performance issue with severity]\n\n## BOTTLENECK ANALYSIS\n[What's causing the slowness?]\n\n## OPTIMIZED CODE\n```{{language}}\n[Complete optimized version]\n```\n\n## PERFORMANCE IMPACT\n- Before: [estimated performance]\n- After: [estimated improvement]\n- Big-O complexity: [before → after]\n\n## EXPLANATION\n[How each optimization works]\n\n## TRADE-OFFS\n[Any trade-offs made (readability, memory, etc.)]\n\n## PROFILING SUGGESTIONS\n[How to measure the improvement]\n\n## CONFIDENCE\n⭐⭐⭐⭐⭐ [Rating]",
+    
+    "parameters": [
+        {
+            "name": "analysisTarget",
+            "displayName": "Analysis Target",
+            "type": "ENUM",
+            "description": "What to analyze",
+            "options": [
+                "Selected Code",
+                "Current Method",
+                "Current Class",
+                "Call Chain from Profiler"
+            ],
+            "defaultValue": "Selected Code",
+            "required": true
+        },
+        {
+            "name": "checkMemory",
+            "displayName": "Memory Analysis",
+            "type": "BOOLEAN",
+            "description": "Check for memory leaks and excessive allocation",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "checkCPU",
+            "displayName": "CPU Analysis",
+            "type": "BOOLEAN",
+            "description": "Check for CPU-intensive operations",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "checkIO",
+            "displayName": "I/O Analysis",
+            "type": "BOOLEAN",
+            "description": "Check for inefficient I/O operations",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "checkAlgorithm",
+            "displayName": "Algorithm Complexity",
+            "type": "BOOLEAN",
+            "description": "Analyze algorithm complexity (Big-O)",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "optimizationLevel",
+            "displayName": "Optimization Level",
+            "type": "ENUM",
+            "description": "How aggressive should optimization be?",
+            "options": [
+                "Conservative (maintain readability)",
+                "Balanced",
+                "Aggressive (maximum performance)"
+            ],
+            "defaultValue": "Balanced",
+            "required": true
+        },
+        {
+            "name": "showBenchmark",
+            "displayName": "Show Benchmark Code",
+            "type": "BOOLEAN",
+            "description": "Include code to benchmark the improvement",
+            "defaultValue": "false",
+            "required": false
+        }
+    ],
+    
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "minSelectionLength": 20
+    },
+    
+    "outputHandling": {
+        "type": "text",
+        "insertAtCursor": false
+    }
+}

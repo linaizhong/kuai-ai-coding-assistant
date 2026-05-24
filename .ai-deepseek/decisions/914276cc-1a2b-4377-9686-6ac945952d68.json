@@ -1,0 +1,17 @@
+[
+  {
+    "id": "c0bd5847-0346-4d46-bf95-60eddb9f0f66",
+    "moduleId": "914276cc-1a2b-4377-9686-6ac945952d68",
+    "title": "xyz-001",
+    "description": null,
+    "decision": "test",
+    "alternatives": [],
+    "rationale": "What is this?",
+    "consequences": [],
+    "tags": [],
+    "timestamp": 1772673993976,
+    "madeBy": "User",
+    "metadata": {},
+    "status": "PROPOSED"
+  }
+]

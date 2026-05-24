@@ -1,0 +1,51 @@
+{
+    "id": "docker-actions",
+    "name": "Docker Operations",
+    "description": "Manage Docker containers, images, and compose",
+    "category": "CODE_GENERATION",
+    "complexity": "Complex",
+    "tags": ["docker", "container", "devops"],
+    "template": "Execute Docker {{operation}} command.",
+    "external": {
+        "type": "command",
+        "tool": "docker",
+        "checkAvailable": true,
+        "workingDir": "{{projectDir}}",
+        "commandTemplate": "docker {{command}}"
+    },
+    "parameters": [
+        {
+            "name": "operation",
+            "displayName": "Operation",
+            "type": "ENUM",
+            "options": ["ps", "images", "build", "run", "stop", "rm", "compose up", "compose down"],
+            "defaultValue": "ps",
+            "required": true
+        },
+        {
+            "name": "image",
+            "displayName": "Image Name",
+            "type": "STRING",
+            "required": false,
+            "dependsOn": {"operation": ["build", "run"]}
+        },
+        {
+            "name": "container",
+            "displayName": "Container Name/ID",
+            "type": "STRING",
+            "required": false,
+            "dependsOn": {"operation": ["stop", "rm"]}
+        },
+        {
+            "name": "ports",
+            "displayName": "Port Mapping",
+            "type": "STRING",
+            "defaultValue": "8080:80",
+            "required": false,
+            "dependsOn": {"operation": "run"}
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

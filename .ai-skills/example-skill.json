@@ -1,0 +1,48 @@
+{
+  "id": "example-skill",
+  "name": "Example Skill",
+  "description": "This is an example skill that users can customize",
+  "category": "CODE_GENERATION",
+  "complexity": "Medium",
+  "tags": ["example", "template"],
+  "template": "Create a {{language}} class named {{className}} that {{functionality}}.",
+  "parameters": [
+    {
+      "name": "language",
+      "displayName": "Programming Language",
+      "type": "ENUM",
+      "options": ["Java", "Kotlin", "Python", "JavaScript"],
+      "defaultValue": "Java",
+      "required": true,
+      "description": "The programming language to use"
+    },
+    {
+      "name": "className",
+      "displayName": "Class Name",
+      "type": "STRING",
+      "defaultValue": "MyClass",
+      "required": true,
+      "description": "The name of the class to create"
+    },
+    {
+      "name": "functionality",
+      "displayName": "Functionality",
+      "type": "TEXT",
+      "description": "What should the class do?",
+      "required": true,
+      "defaultValue": "perform basic calculations"
+    }
+  ],
+  "contextRequirements": {
+    "requiresSelection": false,
+    "allowedLanguages": [],
+    "minSelectionLength": 0,
+    "requiresProject": false
+  },
+  "outputHandling": {
+    "type": "code",
+    "insertAtCursor": true,
+    "fileExtension": "java",
+    "fileNamePattern": "{{className}}.java"
+  }
+}

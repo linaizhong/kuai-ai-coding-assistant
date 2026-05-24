@@ -1,0 +1,175 @@
+{
+    "id": "fullstack-deploy",
+    "name": "Full Stack Deployment",
+    "description": "Complete deployment pipeline: Git commit → Build → Dockerize → Push → Deploy",
+    "category": "CODE_GENERATION",
+    "complexity": "Complex",
+    "tags": ["devops", "deployment", "ci/cd", "docker", "git", "automation"],
+    "template": "Execute complete deployment pipeline for {{projectName}}",
+
+    "parameters": [
+        {
+            "name": "projectName",
+            "displayName": "Project Name",
+            "type": "STRING",
+            "defaultValue": "myapp",
+            "required": true,
+            "description": "Name of your project/application"
+        },
+        {
+            "name": "version",
+            "displayName": "Version Tag",
+            "type": "STRING",
+            "defaultValue": "1.0.0",
+            "required": true,
+            "description": "Version number for this deployment"
+        },
+        {
+            "name": "commitMessage",
+            "displayName": "Git Commit Message",
+            "type": "TEXT",
+            "defaultValue": "Automated deployment",
+            "required": true,
+            "description": "Message for git commit"
+        },
+        {
+            "name": "buildTool",
+            "displayName": "Build Tool",
+            "type": "ENUM",
+            "options": ["maven", "gradle", "npm"],
+            "defaultValue": "maven",
+            "required": true,
+            "description": "Which build tool to use"
+        },
+        {
+            "name": "dockerRegistry",
+            "displayName": "Docker Registry",
+            "type": "ENUM",
+            "options": ["Docker Hub", "GitHub Container Registry", "AWS ECR", "Private Registry"],
+            "defaultValue": "Docker Hub",
+            "required": true,
+            "description": "Where to push the Docker image"
+        },
+        {
+            "name": "registryUrl",
+            "displayName": "Registry URL",
+            "type": "STRING",
+            "defaultValue": "docker.io",
+            "required": true,
+            "description": "Full registry URL"
+        },
+        {
+            "name": "registryUsername",
+            "displayName": "Registry Username",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": true,
+            "description": "Username for registry authentication"
+        },
+        {
+            "name": "registryPassword",
+            "displayName": "Registry Password/Token",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": true,
+            "description": "Password or access token"
+        },
+        {
+            "name": "deployTarget",
+            "displayName": "Deployment Target",
+            "type": "ENUM",
+            "options": ["Local Docker", "SSH Server", "Kubernetes", "Docker Swarm", "None (build only)"],
+            "defaultValue": "Local Docker",
+            "required": true,
+            "description": "Where to deploy the application"
+        },
+        {
+            "name": "sshHost",
+            "displayName": "SSH Host",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "SSH server address (for SSH deployment)"
+        },
+        {
+            "name": "sshUser",
+            "displayName": "SSH User",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "SSH username"
+        },
+        {
+            "name": "sshKeyPath",
+            "displayName": "SSH Key Path",
+            "type": "FILE_PATH",
+            "defaultValue": "~/.ssh/id_rsa",
+            "required": false,
+            "description": "Path to SSH private key"
+        },
+        {
+            "name": "kubeConfig",
+            "displayName": "KubeConfig Path",
+            "type": "FILE_PATH",
+            "defaultValue": "~/.kube/config",
+            "required": false,
+            "description": "Path to Kubernetes config file"
+        },
+        {
+            "name": "namespace",
+            "displayName": "Kubernetes Namespace",
+            "type": "STRING",
+            "defaultValue": "default",
+            "required": false,
+            "description": "Kubernetes namespace"
+        },
+        {
+            "name": "deploymentName",
+            "displayName": "Deployment Name",
+            "type": "STRING",
+            "defaultValue": "myapp-deployment",
+            "required": false,
+            "description": "Kubernetes deployment name"
+        },
+        {
+            "name": "containerPort",
+            "displayName": "Container Port",
+            "type": "NUMBER",
+            "defaultValue": "8080",
+            "required": true,
+            "description": "Port the application listens on"
+        },
+        {
+            "name": "hostPort",
+            "displayName": "Host Port",
+            "type": "NUMBER",
+            "defaultValue": "80",
+            "required": false,
+            "description": "Port to expose on host (for local Docker)"
+        },
+        {
+            "name": "runTests",
+            "displayName": "Run Tests",
+            "type": "BOOLEAN",
+            "defaultValue": "true",
+            "required": false,
+            "description": "Run tests before building"
+        },
+        {
+            "name": "skipPush",
+            "displayName": "Skip Docker Push",
+            "type": "BOOLEAN",
+            "defaultValue": "false",
+            "required": false,
+            "description": "Build Docker image but don't push"
+        },
+        {
+            "name": "cleanup",
+            "displayName": "Cleanup After Deploy",
+            "type": "BOOLEAN",
+            "defaultValue": "true",
+            "required": false,
+            "description": "Remove old containers/images after successful deploy"
+        }
+    ]
+}

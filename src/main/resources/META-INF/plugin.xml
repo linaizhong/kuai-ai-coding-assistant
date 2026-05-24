@@ -1,0 +1,161 @@
+<idea-plugin>
+    <id>com.kuai.project.ai</id>
+    <name>Project AI</name>
+    <vendor email="linaizhong@gmail.com" url="https://kuai.com">Kuai Project AI</vendor>
+
+    <description><![CDATA[
+    IntelliJ IDEA plugin that integrates local and remote AI models with advanced features:
+
+    <ul>
+        <li><b>AI Chat Interface</b> - Interactive conversations with AI assistants</li>
+        <li><b>AI Skills</b> - Specialized AI capabilities for coding tasks</li>
+        <li><b>External Tool Integration</b> - Run Git, Maven, Docker, and more</li>
+        <li><b>Conversation History</b> - Save, browse, and reload previous conversations</li>
+        <li><b>Prompt Templates</b> - 18+ built-in templates for common development tasks</li>
+        <li><b>Project Creation</b> - Generate complete projects with AI assistance</li>
+        <li><b>Multi-Provider Support</b> - Ollama (local), OpenAI, Anthropic, Google Gemini, xAI Grok</li>
+        <li><b>DeepSeek Session Management</b> - Intelligent module-based development with automatic summarization</li>
+    </ul>
+
+    Features:
+    • Context-aware responses with conversation history
+    • Export conversations to Markdown
+    • Custom template creation and sharing
+    • Streaming responses for real-time feedback
+    • Smart token management
+    • External tool execution (Git, Maven, Gradle, Docker, npm, curl)
+    • Custom skill creation via JSON
+    • Hot reload of skills
+    • Module-based development sessions
+    • Automatic token limit monitoring
+    • Technical decision recording
+    • Project-wide summaries
+    ]]></description>
+
+    <depends>com.intellij.modules.platform</depends>
+    <depends>com.intellij.modules.java</depends>
+
+    <!-- Compatible with IntelliJ 2024.2 through 2025.3 -->
+    <idea-version since-build="242" until-build="253.*"/>
+
+    <extensions defaultExtensionNs="com.intellij">
+        <!-- Application Services -->
+        <applicationService serviceImplementation="com.kuai.project.ai.services.OllamaService"/>
+
+        <!-- Skill Manager Service -->
+        <applicationService serviceInterface="com.kuai.project.ai.skills.SkillManager"
+                            serviceImplementation="com.kuai.project.ai.skills.SkillManager"/>
+
+        <!-- External Action Manager Service -->
+        <applicationService serviceInterface="com.kuai.project.ai.skills.external.ExternalActionManager"
+                            serviceImplementation="com.kuai.project.ai.skills.external.ExternalActionManager"/>
+
+        <!-- Conversation Manager Service -->
+        <applicationService serviceInterface="com.kuai.project.ai.services.ConversationManager"
+                            serviceImplementation="com.kuai.project.ai.services.ConversationManager"/>
+
+        <!-- Template Manager Service -->
+        <applicationService serviceInterface="com.kuai.project.ai.services.TemplateManager"
+                            serviceImplementation="com.kuai.project.ai.services.TemplateManager"/>
+
+        <!-- File Editor Provider -->
+        <fileEditorProvider implementation="com.kuai.project.ai.ui.ProjectCreationEditorProvider"/>
+
+        <!-- Tool Window - Main interface -->
+        <toolWindow id="AI Assistant"
+                    secondary="false"
+                    anchor="right"
+                    icon="/icons/kuai-icon.png"
+                    factoryClass="com.kuai.project.ai.ui.AIToolWindowFactory"/>
+
+        <!-- Debug Assistant Service (project-level) -->
+        <projectService
+                serviceImplementation="com.kuai.project.ai.debug.DebugAssistantService"/>
+
+        <!-- Debug Settings Panel -->
+        <projectConfigurable
+                instance="com.kuai.project.ai.debug.DebugSettingsPanel"
+                displayName="Debug Automation"
+                parentId="com.kuai.project.ai.settings"/>
+
+        <!-- Debug Assistant Notification Group -->
+        <notificationGroup id="AI.Debug.Assistant"
+                           displayType="BALLOON"/>
+
+        <!-- ===== NEW: DeepSeek Session Notification Group ===== -->
+        <notificationGroup id="AI.DeepSeek.Session"
+                           displayType="BALLOON"
+                           toolWindowId="AI Assistant"/>
+    </extensions>
+
+    <actions>
+        <!-- Quick access to AI Chat -->
+        <action id="com.kuai.project.ai.OpenAIChat"
+                class="com.kuai.project.ai.actions.OpenAIChatAction"
+                text="Open AI Chat"
+                description="Open AI Chat interface"
+                icon="/icons/kuai-icon.png">
+            <add-to-group group-id="ToolsMenu" anchor="first"/>
+            <keyboard-shortcut first-keystroke="control alt A" keymap="$default"/>
+        </action>
+
+        <!-- Kuai AI Coding Help Context Menu -->
+        <action id="com.kuai.project.ai.AICodingMenu"
+                class="com.kuai.project.ai.actions.AICodingActionGroup"
+                text="Kuai AI Coding Help"
+                description="AI-powered coding assistance with external tools"
+                icon="/icons/kuai-icon.png">
+            <add-to-group group-id="EditorPopupMenu" anchor="first"/>
+        </action>
+
+        <!-- Kuai AI Skills Context Menu (SIBLING to Templates) -->
+        <action id="com.kuai.project.ai.AISkillsMenu"
+                class="com.kuai.project.ai.actions.AICodingActionGroup"
+                text="Kuai AI Skills"
+                description="AI-powered coding skills"
+                icon="/icons/skills-icon.png">
+            <add-to-group group-id="EditorPopupMenu" anchor="after"
+                          relative-to-action="com.kuai.project.ai.AICodingMenu"/>
+        </action>
+
+        <!-- Kuai AI Templates Context Menu (SIBLING to Skills) -->
+        <action id="com.kuai.project.ai.AITemplateMenu"
+                class="com.kuai.project.ai.actions.AITemplateActionGroup"
+                text="Kuai AI Templates"
+                description="Use AI templates with auto-detected context"
+                icon="/icons/template-icon.png">
+            <add-to-group group-id="EditorPopupMenu" anchor="after"
+                          relative-to-action="com.kuai.project.ai.AISkillsMenu"/>
+        </action>
+
+        <!-- Quick access to Skills tab -->
+        <action id="com.kuai.project.ai.OpenSkills"
+                class="com.kuai.project.ai.actions.OpenSkillsAction"
+                text="Open AI Skills"
+                description="Open AI Skills browser"
+                icon="/icons/skills-icon.png">
+            <add-to-group group-id="ToolsMenu" anchor="after" relative-to-action="com.kuai.project.ai.OpenAIChat"/>
+            <keyboard-shortcut first-keystroke="control alt S" keymap="$default"/>
+        </action>
+
+        <!-- Debug Toolbar Action -->
+        <action id="com.kuai.project.ai.debug.DebugToolbarAction"
+                class="com.kuai.project.ai.debug.DebugToolbarAction"
+                text="Debug This"
+                description="Analyze and fix errors with AI"
+                icon="AllIcons.Debugger.Console">
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+            <add-to-group group-id="EditorPopupMenu" anchor="last"/>
+        </action>
+
+        <!-- ===== NEW: Quick access to DeepSeek Sessions ===== -->
+        <action id="com.kuai.project.ai.OpenDeepSeekSessions"
+                class="com.kuai.project.ai.actions.OpenDeepSeekSessionsAction"
+                text="Open DeepSeek Sessions"
+                description="Open DeepSeek intelligent session manager"
+                icon="AllIcons.Actions.AddList">
+            <add-to-group group-id="ToolsMenu" anchor="after" relative-to-action="com.kuai.project.ai.OpenSkills"/>
+            <keyboard-shortcut first-keystroke="control alt D" keymap="$default"/>
+        </action>
+    </actions>
+</idea-plugin>

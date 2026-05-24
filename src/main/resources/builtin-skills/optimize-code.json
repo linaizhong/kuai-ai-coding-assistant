@@ -1,0 +1,61 @@
+{
+    "id": "optimize-code",
+    "name": "Optimize Performance",
+    "description": "Analyzes and optimizes code for better performance, reduced memory usage, and faster execution",
+    "category": "CODE_ANALYSIS",
+    "complexity": "Complex",
+    "tags": ["performance", "optimization", "speed", "memory", "profiling"],
+    "template": "Optimize the following code for {{optimizationTarget}}:\n\n```{{language}}\n{{code}}```\n\nOptimization Level: {{aggressiveness}}\n- Conservative: Safe optimizations that don't change behavior\n- Balanced: Good performance gains with reasonable complexity\n- Aggressive: Maximum performance, may use advanced techniques\n\nFocus areas:\n{{#eq optimizationTarget \"Execution Speed\"}}- Algorithm complexity (Big O improvements)\n- Loop optimizations\n- Caching frequently used values\n- Reducing method calls\n- Using appropriate data structures\n{{/eq}}{{#eq optimizationTarget \"Memory Usage\"}}- Object creation and garbage collection\n- Primitive vs wrapper types\n- Lazy initialization\n- Buffer and collection sizing\n- String operations (using StringBuilder)\n{{/eq}}{{#eq optimizationTarget \"CPU Efficiency\"}}- Branch prediction friendly code\n- Reducing conditionals\n- Loop unrolling where beneficial\n- Vectorization opportunities\n{{/eq}}{{#eq optimizationTarget \"I/O Operations\"}}- Buffered I/O\n- Batch operations\n- Asynchronous processing\n- Connection pooling\n{{/eq}}{{#eq optimizationTarget \"Startup Time\"}}- Lazy loading\n- Class initialization optimization\n- Reducing dependencies\n{{/eq}}\n\n{{#if includeBenchmarks}}Include JMH benchmarks to measure the performance improvement.\n{{/if}}{{#if explainChanges}}For each optimization, explain why it improves performance.\n{{/if}}\n\nFormat each optimization as:\n---\nTITLE: [optimization title]\nIMPACT: [High/Medium/Low]\nLOCATION: [code location]\nEXPLANATION: [why it helps]\n---\n\nIf appropriate, provide the fully optimized version of the code.",
+    "parameters": [
+        {
+            "name": "optimizationTarget",
+            "displayName": "Optimize For",
+            "type": "ENUM",
+            "description": "What aspect of performance to optimize",
+            "options": [
+                "Execution Speed",
+                "Memory Usage",
+                "CPU Efficiency",
+                "I/O Operations",
+                "Startup Time",
+                "All Aspects"
+            ],
+            "defaultValue": "All Aspects",
+            "required": true
+        },
+        {
+            "name": "aggressiveness",
+            "displayName": "Optimization Level",
+            "type": "ENUM",
+            "description": "How aggressive should the optimizations be",
+            "options": ["Conservative", "Balanced", "Aggressive"],
+            "defaultValue": "Balanced",
+            "required": true
+        },
+        {
+            "name": "includeBenchmarks",
+            "displayName": "Include Benchmarks",
+            "type": "BOOLEAN",
+            "description": "Add JMH benchmarks or performance tests",
+            "defaultValue": "false",
+            "required": false
+        },
+        {
+            "name": "explainChanges",
+            "displayName": "Explain Optimizations",
+            "type": "BOOLEAN",
+            "description": "Explain why each optimization improves performance",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "python", "javascript", "typescript", "go", "rust", "cpp", "csharp"],
+        "minSelectionLength": 20
+    },
+    "outputHandling": {
+        "type": "multiple",
+        "insertAtCursor": true
+    }
+}

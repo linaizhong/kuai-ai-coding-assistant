@@ -1,0 +1,71 @@
+{
+    "id": "debug-runtime-exception",
+    "name": "Debug Runtime Exception",
+    "description": "Analyze and fix runtime exceptions like NullPointerException, ArrayIndexOutOfBounds, etc.",
+    "category": "DEBUGGING",
+    "complexity": "Medium",
+    "tags": ["debug", "runtime", "exception", "crash", "stacktrace", "npe"],
+    "template": "Debug this runtime exception:\n\n## Exception Information\nType: {{exceptionType}}\nMessage: {{exceptionMessage}}\n\n## Stack Trace\n```\n{{stackTrace}}\n```\n\n{{#if sourceCode}}## Source Code\n```{{language}}\n{{sourceCode}}\n```\n{{/if}}\n\n{{#if surroundingContext}}## Context (around line {{lineNumber}})\n```{{language}}\n{{surroundingContext}}\n```\n{{/if}}\n\nProject: {{projectType}}, Java {{javaVersion}}\n\n---\n\nProvide a complete analysis and fix:\n\n## ROOT CAUSE\n[Explain what caused this exception and why]\n\n## FIXED CODE\n```{{language}}\n[Complete fixed code with proper null checks, bounds checking, etc.]\n```\n\n## EXPLANATION\n[How this prevents the exception]\n\n## PREVENTION\n- [Defensive programming techniques]\n- [Validation strategies]\n- [Testing approaches]\n\n## ADDITIONAL CHECKS\n[Other places in the code that might have similar issues]\n\n## CONFIDENCE\n⭐⭐⭐⭐⭐ [Your confidence rating with reasoning]",
+    
+    "parameters": [
+        {
+            "name": "exceptionSource",
+            "displayName": "Exception Source",
+            "type": "ENUM",
+            "description": "Where to get the exception from",
+            "options": [
+                "Auto-detect from Console",
+                "Paste Stack Trace",
+                "From Log File",
+                "Recent Exception"
+            ],
+            "defaultValue": "Auto-detect from Console",
+            "required": true
+        },
+        {
+            "name": "stackTrace",
+            "displayName": "Stack Trace (if manual)",
+            "type": "TEXTAREA",
+            "description": "Paste the complete stack trace",
+            "defaultValue": "",
+            "required": false
+        },
+        {
+            "name": "includeContextAnalysis",
+            "displayName": "Context Analysis",
+            "type": "BOOLEAN",
+            "description": "Analyze related code for similar issues",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "suggestLogging",
+            "displayName": "Suggest Logging",
+            "type": "BOOLEAN",
+            "description": "Add logging statements to help debug",
+            "defaultValue": "false",
+            "required": false
+        },
+        {
+            "name": "applyFix",
+            "displayName": "Auto-apply Fix",
+            "type": "BOOLEAN",
+            "description": "Apply fix after confirmation",
+            "defaultValue": "false",
+            "required": false
+        }
+    ],
+    
+    "contextRequirements": {
+        "requiresSelection": false,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "requiresException": true
+    },
+    
+    "outputHandling": {
+        "type": "dialog",
+        "dialogType": "DebugDialog",
+        "insertAtCursor": false,
+        "replaceFile": true
+    }
+}

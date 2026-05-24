@@ -1,0 +1,56 @@
+{
+    "id": "generate-test",
+    "name": "Generate Unit Tests",
+    "description": "Creates comprehensive unit tests for the selected class or method using JUnit and Mockito",
+    "category": "TESTING",
+    "complexity": "Medium",
+    "tags": ["testing", "junit", "mockito", "tdd", "quality"],
+    "template": "Generate comprehensive {{testFramework}} unit tests{{#if useMockito}} with Mockito{{/if}} for the following {{testTarget}}:\n\n```{{language}}\n{{code}}```\n\nTest Class Name: {{className}}Test\n\nCoverage Level: {{coverage}}\n{{#if includeParameterized}}Include parameterized tests for methods with multiple test cases.\n{{/if}}\n\nRequirements:\n1. Use {{testFramework}} annotations (@Test, @BeforeEach, etc.)\n{{#if useMockito}}2. Use Mockito for mocking dependencies:\n   - @Mock for dependencies\n   - @InjectMocks for the class under test\n   - Mockito.when() for stubbing\n   - Mockito.verify() for verification\n{{/if}}3. Include proper assertions (assertEquals, assertThrows, etc.)\n4. Test both success and failure scenarios\n5. Use descriptive test method names following the pattern: should_[expected]_when_[condition]\n6. Include edge cases and boundary conditions\n7. Add comments explaining complex test logic\n\nReturn ONLY the test code with proper package declaration and imports. The test class should be ready to compile and run.",
+    "parameters": [
+        {
+            "name": "testFramework",
+            "displayName": "Test Framework",
+            "type": "ENUM",
+            "description": "Which testing framework to use",
+            "options": ["JUnit 5", "JUnit 4", "TestNG"],
+            "defaultValue": "JUnit 5",
+            "required": true
+        },
+        {
+            "name": "useMockito",
+            "displayName": "Use Mockito",
+            "type": "BOOLEAN",
+            "description": "Use Mockito for mocking dependencies",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "coverage",
+            "displayName": "Test Coverage",
+            "type": "ENUM",
+            "description": "How comprehensive should the tests be",
+            "options": ["Happy Path Only", "Key Scenarios", "Comprehensive (including edge cases)"],
+            "defaultValue": "Key Scenarios",
+            "required": true
+        },
+        {
+            "name": "includeParameterized",
+            "displayName": "Include Parameterized Tests",
+            "type": "BOOLEAN",
+            "description": "Generate parameterized tests where appropriate",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "minSelectionLength": 20
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true,
+        "fileExtension": "java",
+        "fileNamePattern": "{{className}}Test.java"
+    }
+}

@@ -1,0 +1,60 @@
+{
+    "id": "generate-docs",
+    "name": "Generate Documentation",
+    "description": "Creates comprehensive documentation (JavaDoc, comments, README) for selected code",
+    "category": "DOCUMENTATION",
+    "complexity": "Quick",
+    "tags": ["javadoc", "documentation", "comments", "readme"],
+    "template": "Generate {{docType}} for the following code:\n\n```{{language}}\n{{code}}```\n\nDetail Level: {{detailLevel}}\n\n{{#eq docType \"JavaDoc/KDoc\"}}Requirements:\n- Use proper {{language}} documentation syntax\n{{#if includeParams}}- Document all parameters with @param tags\n- Document return value with @return tag\n- Document exceptions with @throws tags\n{{/if}}{{#if includeExamples}}- Include @example tags with usage examples\n{{/if}}- Add @since, @author, @version if appropriate\n- Explain the purpose and behavior thoroughly{{/eq}}{{#eq docType \"Inline Comments\"}}Add explanatory comments throughout the code:\n- Explain complex logic\n- Clarify non-obvious behavior\n- Note any assumptions or edge cases\n- Keep comments concise but informative{{/eq}}{{#eq docType \"README Section\"}}Create a README section that includes:\n- Overview of what this code does\n- Prerequisites/dependencies\n- Installation/setup instructions\n{{#if includeExamples}}- Usage examples\n{{/if}}- API reference (if applicable)\n- Notes and limitations{{/eq}}{{#eq docType \"API Documentation\"}}Generate API documentation with:\n- Endpoint descriptions\n- Request/response formats\n- Authentication requirements\n- Error codes and handling\n- Rate limiting information{{/eq}}{{#eq docType \"Usage Examples\"}}Generate usage examples showing:\n- How to instantiate/initialize\n- Common use cases\n- Edge cases and error handling\n- Integration examples{{/eq}}\n\nReturn the documentation in a clean, well-formatted manner.",
+    "parameters": [
+        {
+            "name": "docType",
+            "displayName": "Documentation Type",
+            "type": "ENUM",
+            "description": "What type of documentation to generate",
+            "options": [
+                "JavaDoc/KDoc",
+                "Inline Comments",
+                "README Section",
+                "API Documentation",
+                "Usage Examples"
+            ],
+            "defaultValue": "JavaDoc/KDoc",
+            "required": true
+        },
+        {
+            "name": "detailLevel",
+            "displayName": "Detail Level",
+            "type": "ENUM",
+            "description": "How detailed should the documentation be",
+            "options": ["Brief", "Standard", "Comprehensive"],
+            "defaultValue": "Standard",
+            "required": true
+        },
+        {
+            "name": "includeExamples",
+            "displayName": "Include Examples",
+            "type": "BOOLEAN",
+            "description": "Include usage examples",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "includeParams",
+            "displayName": "Document Parameters",
+            "type": "BOOLEAN",
+            "description": "Document method parameters and return values",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala", "python", "javascript", "typescript", "go", "rust", "cpp", "csharp"],
+        "minSelectionLength": 5
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true
+    }
+}

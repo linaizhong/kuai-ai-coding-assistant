@@ -1,0 +1,73 @@
+{
+    "id": "universal-debug",
+    "name": "Universal Debugger",
+    "description": "Debug code, analyze exceptions, and suggest fixes. Can read from editor or console output.",
+    "category": "DEBUGGING",
+    "complexity": "Medium",
+    "tags": ["debug", "debugging", "exception", "error", "stacktrace", "console", "fix", "universal"],
+    "template": "Debug the {{debugTarget}} with {{debugLevel}} analysis.",
+
+    "parameters": [
+        {
+            "name": "debugTarget",
+            "displayName": "Debug Target",
+            "type": "ENUM",
+            "options": [
+                "Auto-detect (smart detection)",
+                "Selected Code in Editor",
+                "Console Exception",
+                "Whole Current File",
+                "Add Debug Logging",
+                "Suggest Breakpoints"
+            ],
+            "defaultValue": "Auto-detect (smart detection)",
+            "required": true,
+            "description": "What would you like to debug?"
+        },
+        {
+            "name": "errorDescription",
+            "displayName": "Error Description (Optional)",
+            "type": "TEXT",
+            "defaultValue": "",
+            "required": false,
+            "description": "Describe the error you're seeing (if not from console)"
+        },
+        {
+            "name": "debugLevel",
+            "displayName": "Debug Depth",
+            "type": "ENUM",
+            "options": [
+                "Quick Scan (surface issues)",
+                "Detailed Analysis",
+                "Comprehensive (with fix suggestions)"
+            ],
+            "defaultValue": "Detailed Analysis",
+            "required": true,
+            "description": "How deep should the analysis go?"
+        },
+        {
+            "name": "includeFix",
+            "displayName": "Suggest Fixes",
+            "type": "BOOLEAN",
+            "defaultValue": "true",
+            "required": false,
+            "description": "Include code fixes for identified issues"
+        },
+        {
+            "name": "addLogging",
+            "displayName": "Add Debug Logging",
+            "type": "BOOLEAN",
+            "defaultValue": "false",
+            "required": false,
+            "description": "Add logging statements to help debug"
+        },
+        {
+            "name": "specificLine",
+            "displayName": "Specific Line Number (Optional)",
+            "type": "NUMBER",
+            "defaultValue": "0",
+            "required": false,
+            "description": "Focus on a specific line number"
+        }
+    ]
+}

@@ -1,0 +1,85 @@
+{
+    "id": "debug-test-failure",
+    "name": "Fix Test Failure",
+    "description": "Analyze failing unit tests and suggest fixes to make them pass",
+    "category": "DEBUGGING",
+    "complexity": "Medium",
+    "tags": ["debug", "test", "junit", "testing", "assertion", "fail"],
+    "template": "Debug this test failure:\n\n## Test Information\nTest Name: {{testName}}\nTest Class: {{testClass}}\nFailure Type: {{failureType}}\n\n## Failure Message\n{{failureMessage}}\n\n{{#if expectedVsActual}}## Expected vs Actual\n{{expectedVsActual}}\n{{/if}}\n\n## Test Code\n```{{language}}\n{{testCode}}\n```\n\n{{#if implementationCode}}## Implementation Code\n```{{language}}\n{{implementationCode}}\n```\n{{/if}}\n\n{{#if stackTrace}}## Stack Trace\n```\n{{stackTrace}}\n```\n{{/if}}\n\n---\n\nProvide analysis and fix:\n\n## ROOT CAUSE\n[Why is the test failing? Is it the test or the implementation?]\n\n## FIXED CODE\n```{{language}}\n[The corrected implementation code (NOT the test)]\n```\n\n## EXPLANATION\n[How this makes the test pass]\n\n## TEST QUALITY ASSESSMENT\n[Is the test itself well-written? Any improvements needed?]\n\n## ADDITIONAL TESTS\n[Suggest additional test cases to cover edge cases]\n\n## CONFIDENCE\n⭐⭐⭐⭐⭐ [Rating with reasoning]",
+    
+    "parameters": [
+        {
+            "name": "testSource",
+            "displayName": "Test Source",
+            "type": "ENUM",
+            "description": "Where to get test failure from",
+            "options": [
+                "Auto-detect Last Failed Test",
+                "Select Test Method",
+                "Paste Failure Message",
+                "All Failed Tests"
+            ],
+            "defaultValue": "Auto-detect Last Failed Test",
+            "required": true
+        },
+        {
+            "name": "failureMessage",
+            "displayName": "Failure Message (if manual)",
+            "type": "TEXTAREA",
+            "description": "The test failure message",
+            "defaultValue": "",
+            "required": false
+        },
+        {
+            "name": "fixTarget",
+            "displayName": "What to Fix",
+            "type": "ENUM",
+            "description": "Should we fix the test or the implementation?",
+            "options": [
+                "Auto-determine",
+                "Fix Implementation",
+                "Fix Test",
+                "Suggest Both Options"
+            ],
+            "defaultValue": "Auto-determine",
+            "required": true
+        },
+        {
+            "name": "rerunAfterFix",
+            "displayName": "Re-run Test",
+            "type": "BOOLEAN",
+            "description": "Automatically re-run test after applying fix",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "suggestEdgeCases",
+            "displayName": "Suggest Edge Cases",
+            "type": "BOOLEAN",
+            "description": "Suggest additional test cases",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "applyFix",
+            "displayName": "Auto-apply Fix",
+            "type": "BOOLEAN",
+            "description": "Apply fix after confirmation",
+            "defaultValue": "false",
+            "required": false
+        }
+    ],
+    
+    "contextRequirements": {
+        "requiresSelection": false,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy"],
+        "requiresTestFailure": true
+    },
+    
+    "outputHandling": {
+        "type": "dialog",
+        "dialogType": "DebugDialog",
+        "insertAtCursor": false,
+        "replaceFile": true
+    }
+}

@@ -1,0 +1,65 @@
+{
+    "id": "exception-handling",
+    "name": "Add Exception Handling",
+    "description": "Adds comprehensive exception handling, try-catch blocks, and error recovery",
+    "category": "DEBUGGING",
+    "complexity": "Medium",
+    "tags": ["exceptions", "error-handling", "robustness", "reliability"],
+    "template": "Add proper exception handling to the following code:\n\n```{{language}}\n{{code}}```\n\nHandling Style: {{handlingStyle}}\nException Specificity: {{specificity}}\n\nRequirements:\n1. Identify operations that could throw exceptions\n2. Wrap them in appropriate try-catch blocks\n3. Handle exceptions according to the specified style\n{{#if includeFinally}}4. Add finally blocks for cleanup operations\n{{/if}}{{#if useTryWithResources}}5. Use try-with-resources for AutoCloseable resources\n{{/if}}\n\nFor {{handlingStyle}} style:\n{{#eq handlingStyle \"Log and Continue\"}}- Log the exception\n- Continue execution with default/fallback values\n{{/eq}}{{#eq handlingStyle \"Log and Rethrow\"}}- Log the exception\n- Wrap in appropriate exception type\n- Rethrow for upper layers\n{{/eq}}{{#eq handlingStyle \"Custom Recovery\"}}- Implement recovery logic\n- Attempt to fix the issue\n- Retry if appropriate\n{{/eq}}{{#eq handlingStyle \"User-Friendly Messages\"}}- Catch exceptions and translate to user messages\n- Show appropriate error dialogs\n{{/eq}}{{#eq handlingStyle \"Retry with Backoff\"}}- Implement retry logic with exponential backoff\n- Set maximum retry attempts\n{{/eq}}{{#eq handlingStyle \"Circuit Breaker Pattern\"}}- Implement circuit breaker pattern\n- Track failure rates\n- Open circuit after threshold\n{{/eq}}\n\nReturn the complete enhanced code with all exception handling added.",
+    "parameters": [
+        {
+            "name": "handlingStyle",
+            "displayName": "Handling Style",
+            "type": "ENUM",
+            "description": "How to handle exceptions",
+            "options": [
+                "Log and Continue",
+                "Log and Rethrow",
+                "Custom Recovery",
+                "User-Friendly Messages",
+                "Retry with Backoff",
+                "Circuit Breaker Pattern"
+            ],
+            "defaultValue": "Log and Rethrow",
+            "required": true
+        },
+        {
+            "name": "specificity",
+            "displayName": "Exception Specificity",
+            "type": "ENUM",
+            "description": "How specific should exception catching be",
+            "options": [
+                "Specific (catch specific exceptions)",
+                "Hierarchical (catch by type hierarchy)",
+                "General (catch Exception)"
+            ],
+            "defaultValue": "Specific",
+            "required": true
+        },
+        {
+            "name": "includeFinally",
+            "displayName": "Include Finally Blocks",
+            "type": "BOOLEAN",
+            "description": "Add finally blocks for cleanup",
+            "defaultValue": "true",
+            "required": false
+        },
+        {
+            "name": "useTryWithResources",
+            "displayName": "Use Try-With-Resources",
+            "type": "BOOLEAN",
+            "description": "Use try-with-resources for AutoCloseable resources",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala", "cpp", "csharp", "python"],
+        "minSelectionLength": 20
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true
+    }
+}

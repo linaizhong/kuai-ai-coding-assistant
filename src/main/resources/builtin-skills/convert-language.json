@@ -1,0 +1,68 @@
+{
+    "id": "convert-language",
+    "name": "Convert Language",
+    "description": "Converts code from one programming language to another while preserving functionality",
+    "category": "CODE_GENERATION",
+    "complexity": "Complex",
+    "tags": ["conversion", "translation", "porting", "migration"],
+    "template": "Convert the following {{sourceLanguage}} code to {{targetLanguage}}:\n\n```{{sourceLanguage}}\n{{code}}```\n\nConversion Style: {{style}}\n- Literal: Direct translation, may not be idiomatic\n- Idiomatic: Natural {{targetLanguage}} code with typical patterns\n- Modern: Use latest {{targetLanguage}} features and syntax\n- Compatible: Maximize compatibility with older versions\n\n{{#if includeComments}}Preserve and translate comments appropriately.\n{{/if}}\n\nRequirements:\n1. Maintain the exact same functionality\n2. Use {{targetLanguage}} naming conventions\n3. Handle language-specific features appropriately\n4. Include necessary imports/using statements\n5. Follow {{targetLanguage}} best practices\n\nReturn ONLY the converted code, no explanations.",
+    "parameters": [
+        {
+            "name": "sourceLanguage",
+            "displayName": "Source Language",
+            "type": "ENUM",
+            "description": "The language of the current code",
+            "options": [
+                "Java", "Kotlin", "Groovy", "Scala",
+                "Python", "JavaScript", "TypeScript", "Go",
+                "Rust", "C++", "C#", "PHP", "Ruby", "Swift"
+            ],
+            "defaultValue": "Java",
+            "required": true
+        },
+        {
+            "name": "targetLanguage",
+            "displayName": "Target Language",
+            "type": "ENUM",
+            "description": "The language to convert to",
+            "options": [
+                "Java", "Kotlin", "Groovy", "Scala",
+                "Python", "JavaScript", "TypeScript", "Go",
+                "Rust", "C++", "C#", "PHP", "Ruby", "Swift"
+            ],
+            "defaultValue": "Kotlin",
+            "required": true
+        },
+        {
+            "name": "style",
+            "displayName": "Conversion Style",
+            "type": "ENUM",
+            "description": "How idiomatic should the converted code be",
+            "options": [
+                "Literal (direct translation)",
+                "Idiomatic (natural for target)",
+                "Modern (latest features)",
+                "Compatible (max compatibility)"
+            ],
+            "defaultValue": "Idiomatic",
+            "required": true
+        },
+        {
+            "name": "includeComments",
+            "displayName": "Include Comments",
+            "type": "BOOLEAN",
+            "description": "Preserve and translate comments",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": [],
+        "minSelectionLength": 10
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true
+    }
+}

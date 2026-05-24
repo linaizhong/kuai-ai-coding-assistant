@@ -1,0 +1,15 @@
+{
+  "id": "debug-fix-error",
+  "name": "Fix Compilation Error",
+  "description": "Automatically analyze and fix compilation errors",
+  "category": "DEBUGGING",
+  "enabled": true,
+  "parameters": [
+    {
+      "name": "auto_apply",
+      "type": "boolean",
+      "default": "false",
+      "description": "Automatically apply the fix"
+    }
+  ]
+}

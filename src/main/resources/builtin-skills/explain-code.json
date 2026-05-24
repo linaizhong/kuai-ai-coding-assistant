@@ -1,0 +1,37 @@
+{
+    "id": "explain-code",
+    "name": "Explain Code",
+    "description": "Explains selected code in plain English, making it easy to understand",
+    "category": "CODE_ANALYSIS",
+    "complexity": "Quick",
+    "tags": ["explanation", "learning", "documentation", "code-review"],
+    "template": "Explain the following {{language}} code in {{level}} terms:\n\n```{{language}}\n{{code}}```\n\nFocus on:\n- What the code does\n- Key concepts and patterns used\n- Any potential edge cases or gotchas\n\n{{#if includeExamples}}Include simple examples of how this code would be used.{{/if}}",
+    "parameters": [
+        {
+            "name": "level",
+            "displayName": "Explanation Level",
+            "type": "ENUM",
+            "description": "How detailed should the explanation be?",
+            "options": ["Simple", "Detailed", "Expert"],
+            "defaultValue": "Detailed",
+            "required": true
+        },
+        {
+            "name": "includeExamples",
+            "displayName": "Include Examples",
+            "type": "BOOLEAN",
+            "description": "Show usage examples?",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala", "python", "javascript", "typescript", "go", "rust", "cpp", "csharp"],
+        "minSelectionLength": 5
+    },
+    "outputHandling": {
+        "type": "text",
+        "insertAtCursor": false
+    }
+}

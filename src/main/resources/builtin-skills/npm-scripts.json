@@ -1,0 +1,39 @@
+{
+    "id": "npm-scripts",
+    "name": "NPM Scripts",
+    "description": "Run npm scripts and commands for JavaScript/Node.js projects",
+    "category": "CODE_GENERATION",
+    "complexity": "Quick",
+    "tags": ["npm", "node", "javascript", "frontend", "external"],
+    "template": "Execute npm {{command}}.\n\n{{#if script}}Script: {{script}}{{/if}}\n{{#if args}}Arguments: {{args}}{{/if}}",
+    "parameters": [
+        {
+            "name": "command",
+            "displayName": "NPM Command",
+            "type": "ENUM",
+            "options": ["install", "run", "test", "build", "start", "ci", "audit"],
+            "defaultValue": "install",
+            "required": true,
+            "description": "Which npm command to run"
+        },
+        {
+            "name": "script",
+            "displayName": "Script Name",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Script name (for 'run' command)"
+        },
+        {
+            "name": "args",
+            "displayName": "Arguments",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Additional arguments"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

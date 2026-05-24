@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="16" height="16" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
+  <!-- Background circle -->
+  <circle cx="8" cy="8" r="7" fill="#4A90E2" stroke="#2E5C8A" stroke-width="1"/>
+  
+  <!-- AI/Brain symbol -->
+  <path d="M5 6 L8 4 L11 6 L11 10 L8 12 L5 10 Z" fill="none" stroke="white" stroke-width="1.5" stroke-linejoin="round"/>
+  
+  <!-- Neural connections -->
+  <circle cx="5" cy="6" r="0.8" fill="white"/>
+  <circle cx="8" cy="4" r="0.8" fill="white"/>
+  <circle cx="11" cy="6" r="0.8" fill="white"/>
+  <circle cx="11" cy="10" r="0.8" fill="white"/>
+  <circle cx="8" cy="12" r="0.8" fill="white"/>
+  <circle cx="5" cy="10" r="0.8" fill="white"/>
+</svg>

@@ -1,0 +1,71 @@
+{
+    "id": "add-validation",
+    "name": "Add Input Validation",
+    "description": "Adds comprehensive input validation to methods, including null checks, range validation, and sanitization",
+    "category": "CODE_ANALYSIS",
+    "complexity": "Medium",
+    "tags": ["validation", "security", "robustness", "defensive-programming"],
+    "template": "Add input validation to the following code:\n\n```{{language}}\n{{code}}```\n\nValidation Level: {{validationLevel}}\n- Basic: null checks only\n- Standard: null + type checks + basic range\n- Strict: full validation with business rules\n- Paranoid: maximum security validation\n\nAnnotation Framework: {{useAnnotations}}\nFailure Response: {{responseStyle}}\n{{#if sanitizeInput}}Sanitize string inputs (trim, escape special characters).\n{{/if}}\n\nRequirements:\n1. Validate all method parameters\n2. Check for null/empty values\n3. Validate numeric ranges\n4. Validate string formats (email, phone, etc.)\n5. Check collection sizes\n6. Validate business constraints\n\n{{#unless (eq useAnnotations \"None\")}}Use {{useAnnotations}} annotations where appropriate:\n- @NotNull, @Size, @Min, @Max\n- @Pattern, @Email, @Past, @Future\n- @Valid for nested objects\n{{/unless}}\n\nReturn the complete enhanced code with validation added.",
+    "parameters": [
+        {
+            "name": "validationLevel",
+            "displayName": "Validation Strictness",
+            "type": "ENUM",
+            "description": "How strict should validation be",
+            "options": [
+                "Basic (null checks only)",
+                "Standard (null + type checks)",
+                "Strict (full validation)",
+                "Paranoid (maximum security)"
+            ],
+            "defaultValue": "Standard",
+            "required": true
+        },
+        {
+            "name": "useAnnotations",
+            "displayName": "Use Validation Annotations",
+            "type": "ENUM",
+            "description": "Use Bean Validation annotations (JSR 380)",
+            "options": [
+                "None",
+                "Javax Validation",
+                "Jakarta Validation",
+                "Custom Annotations"
+            ],
+            "defaultValue": "Javax Validation",
+            "required": true
+        },
+        {
+            "name": "responseStyle",
+            "displayName": "Validation Failure Response",
+            "type": "ENUM",
+            "description": "How to respond to validation failures",
+            "options": [
+                "Throw IllegalArgumentException",
+                "Return error object",
+                "Return null/optional",
+                "Log warning and continue",
+                "Use Result type"
+            ],
+            "defaultValue": "Throw IllegalArgumentException",
+            "required": true
+        },
+        {
+            "name": "sanitizeInput",
+            "displayName": "Sanitize Input",
+            "type": "BOOLEAN",
+            "description": "Sanitize string inputs (trim, escape)",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala"],
+        "minSelectionLength": 20
+    },
+    "outputHandling": {
+        "type": "code",
+        "insertAtCursor": true
+    }
+}

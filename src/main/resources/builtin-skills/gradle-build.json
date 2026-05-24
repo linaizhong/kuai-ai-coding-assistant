@@ -1,0 +1,31 @@
+{
+    "id": "gradle-build",
+    "name": "Gradle Build",
+    "description": "Run Gradle commands like build, test, clean",
+    "category": "CODE_GENERATION",
+    "complexity": "Medium",
+    "tags": ["gradle", "build", "java", "external"],
+    "template": "Execute Gradle {{task}}.\n\n{{#if args}}Arguments: {{args}}{{/if}}",
+    "parameters": [
+        {
+            "name": "task",
+            "displayName": "Gradle Task",
+            "type": "ENUM",
+            "options": ["build", "test", "clean", "assemble", "check", "jar", "war", "bootRun"],
+            "defaultValue": "build",
+            "required": true,
+            "description": "Which Gradle task to run"
+        },
+        {
+            "name": "args",
+            "displayName": "Additional Arguments",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Additional Gradle arguments (e.g., --stacktrace)"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}

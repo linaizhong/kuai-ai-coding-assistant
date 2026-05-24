@@ -1,0 +1,54 @@
+{
+    "id": "refactor",
+    "name": "Refactor Code",
+    "description": "Suggests and applies refactoring improvements to make code cleaner and more maintainable",
+    "category": "REFACTORING",
+    "complexity": "Complex",
+    "tags": ["clean-code", "patterns", "design", "maintainability", "best-practices"],
+    "template": "Refactor the following code to improve {{refactoringGoal}}:\n\n```{{language}}\n{{code}}```\n\nRefactoring Intensity: {{aggressiveness}}\n- Conservative: Minimal changes, focus on naming and formatting\n- Moderate: Extract methods, improve structure\n- Aggressive: Apply design patterns, major restructuring\n\nFor each refactoring suggestion, provide:\n1. Title of the refactoring\n2. Explanation of why it improves the code\n3. The refactored code (if applicable)\n\nFocus on:\n{{#eq refactoringGoal \"Clean Code & Readability\"}}- Meaningful names\n- Small, focused methods\n- Proper formatting and comments\n- Remove dead code\n{{/eq}}{{#eq refactoringGoal \"Design Patterns\"}}- Identify patterns that could be applied\n- Suggest specific pattern implementations\n- Explain how patterns solve current problems\n{{/eq}}{{#eq refactoringGoal \"SOLID Principles\"}}- Single Responsibility Principle\n- Open/Closed Principle\n- Liskov Substitution Principle\n- Interface Segregation\n- Dependency Inversion\n{{/eq}}{{#eq refactoringGoal \"Performance Optimization\"}}- Algorithm efficiency\n- Memory usage\n- Caching opportunities\n- Lazy loading\n{{/eq}}{{#eq refactoringGoal \"Reduce Duplication\"}}- Extract common code\n- Create utility methods\n- Use inheritance or composition\n{{/eq}}\n\n{{#if showDiff}}Format each suggestion with:\n---\nTITLE: [refactoring title]\nDESCRIPTION: [explanation]\nCODE:\n```\n[refactored code]\n```\n---{{/if}}",
+    "parameters": [
+        {
+            "name": "refactoringGoal",
+            "displayName": "Refactoring Goal",
+            "type": "ENUM",
+            "description": "What aspect of the code to improve",
+            "options": [
+                "Clean Code & Readability",
+                "Design Patterns",
+                "SOLID Principles",
+                "Performance Optimization",
+                "Reduce Duplication",
+                "Improve Testability",
+                "Modern Language Features"
+            ],
+            "defaultValue": "Clean Code & Readability",
+            "required": true
+        },
+        {
+            "name": "aggressiveness",
+            "displayName": "Refactoring Intensity",
+            "type": "ENUM",
+            "description": "How aggressive should the refactoring be",
+            "options": ["Conservative", "Moderate", "Aggressive"],
+            "defaultValue": "Moderate",
+            "required": true
+        },
+        {
+            "name": "showDiff",
+            "displayName": "Show Before/After Diff",
+            "type": "BOOLEAN",
+            "description": "Show both original and refactored code",
+            "defaultValue": "true",
+            "required": false
+        }
+    ],
+    "contextRequirements": {
+        "requiresSelection": true,
+        "allowedLanguages": ["JAVA", "kotlin", "groovy", "scala", "python", "javascript", "typescript", "go", "rust", "cpp", "csharp"],
+        "minSelectionLength": 20
+    },
+    "outputHandling": {
+        "type": "multiple",
+        "insertAtCursor": true
+    }
+}

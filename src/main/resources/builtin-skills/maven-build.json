@@ -1,0 +1,39 @@
+{
+    "id": "maven-build",
+    "name": "Maven Build",
+    "description": "Run Maven commands like clean, compile, test, package",
+    "category": "CODE_GENERATION",
+    "complexity": "Medium",
+    "tags": ["maven", "build", "java", "external"],
+    "template": "Execute Maven {{goal}} on the current project.\n\n{{#if profiles}}Profiles: {{profiles}}{{/if}}\n{{#if skipTests}}Skip Tests: Yes{{/if}}",
+    "parameters": [
+        {
+            "name": "goal",
+            "displayName": "Maven Goal",
+            "type": "ENUM",
+            "options": ["clean", "compile", "test", "package", "install", "deploy", "validate"],
+            "defaultValue": "compile",
+            "required": true,
+            "description": "Which Maven goal to run"
+        },
+        {
+            "name": "profiles",
+            "displayName": "Profiles",
+            "type": "STRING",
+            "defaultValue": "",
+            "required": false,
+            "description": "Maven profiles to activate (comma-separated)"
+        },
+        {
+            "name": "skipTests",
+            "displayName": "Skip Tests",
+            "type": "BOOLEAN",
+            "defaultValue": "false",
+            "required": false,
+            "description": "Skip running tests"
+        }
+    ],
+    "outputHandling": {
+        "type": "text"
+    }
+}
