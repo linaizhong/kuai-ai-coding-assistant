@@ -178,10 +178,10 @@ An intelligent IntelliJ IDEA plugin that leverages multiple AI models to help yo
 ### From Source
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/kuai-project-ai-plugin.git
+git https://github.com/linaizhong/kuai-ai-coding-assistant.git
 
 # Navigate to the project
-cd kuai-project-ai-plugin
+cd kuai-ai-coding-assistant
 
 # Build the plugin
 ./gradlew buildPlugin
